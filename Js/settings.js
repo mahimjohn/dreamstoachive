@@ -1,6 +1,0 @@
-document.addEventListener("DOMContentLoaded",()=>{
- const token=document.getElementById("tmdbToken"),status=document.getElementById("tokenStatus"),dataStatus=document.getElementById("dataStatus");token.value=CrimsonStore.getToken();
- document.getElementById("saveToken").addEventListener("click",()=>{CrimsonStore.setToken(token.value);status.textContent="Token saved in this browser. Refresh the homepage to load the catalogue.";});
- document.getElementById("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(CrimsonStore.exportData(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="crimson-movies-data.json";a.click();URL.revokeObjectURL(url);dataStatus.textContent="Your local data export has been created.";});
- document.getElementById("clearData").addEventListener("click",()=>{if(confirm("This will permanently clear watch progress and your list from this browser. Continue?")){CrimsonStore.clear();dataStatus.textContent="Local watch progress and watchlist cleared."; }});
-});
